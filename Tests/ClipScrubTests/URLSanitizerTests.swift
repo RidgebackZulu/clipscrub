@@ -81,9 +81,17 @@ final class URLSanitizerTests: XCTestCase {
                        "https://x.com/BNONews/status/2122531821275517355")
     }
 
-    func testXShareParameterPreservesOtherQueryAndFragment() {
+    func testXRemovesEntireQueryAndPreservesFragment() {
         XCTAssertEqual(URLSanitizer.sanitize("https://mobile.x.com/user/status/123?a=one&a=two&id=42#photo"),
-                       "https://mobile.x.com/user/status/123?id=42#photo")
+                       "https://mobile.x.com/user/status/123#photo")
+    }
+
+    func testXRemovesSJAndUnknownFutureParameters() {
+        let post = "https://x.com/ChadMiller9899/status/2135559297148895743"
+        XCTAssertEqual(URLSanitizer.sanitize(post + "?SJ=C4VZPqJbKbEJjqf-fkw"), post)
+        XCTAssertEqual(URLSanitizer.sanitize(post + "?future&empty=&new=1&new=2"), post)
+        XCTAssertNil(URLSanitizer.sanitize(post))
+        XCTAssertEqual(URLSanitizer.sanitize("https://X.COM/search?q=swift#results"), "https://X.COM/search#results")
     }
 
     func testShareParameterIsDomainScoped() {

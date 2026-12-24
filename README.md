@@ -9,7 +9,8 @@ Copy a link riddled with `utm_source`, `fbclid`, `igsh`, etc. — ClipScrub sile
 - **UTM tags** — `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, etc.
 - **Facebook/Meta** — `fbclid`, `fb_action_ids`, `fb_ref`, etc.
 - **Instagram** — `igsh`, `igshid`, `ig_rid`, `ig_mid`
-- **Twitter/X** — `s`, `t` (domain-scoped), `a` on x.com and its subdomains, `ref_src`, `ref_url`
+- **X** — All query parameters on x.com and its subdomains, including search terms. Paths and fragments are preserved.
+- **Twitter** — `s`, `t`, `ref_src`, `ref_url` on twitter.com and its subdomains.
 - **Google** — `gclid`, `gclsrc`, `dclid`, `ved`, `sxsrf`, `sclient`, etc.
 - **TikTok** — `_t`, `_r`, `is_from_webapp`, `sender_device`
 - **YouTube** — `si`, `feature`, `pp`
@@ -34,11 +35,11 @@ Full list in [`Sources/ClipScrub/URLSanitizer.swift`](Sources/ClipScrub/URLSanit
 
 ## Download
 
-**[Download ClipScrub v1.1.0](https://github.com/RidgebackZulu/clipscrub/releases/latest)** (Apple Silicon)
+**[Download ClipScrub v1.2.0](https://github.com/RidgebackZulu/clipscrub/releases/latest)** (Apple Silicon)
 
 ### Install
 
-1. Download `ClipScrub-v1.1.0-arm64.zip` from the link above
+1. Download `ClipScrub-v1.2.0-arm64.zip` from the link above
 2. Double-click the zip to unzip it
 3. Drag `ClipScrub.app` into your `/Applications` folder
 4. Open it — if macOS says it's from an unidentified developer, right-click the app and choose **Open**, then click **Open** again in the dialog

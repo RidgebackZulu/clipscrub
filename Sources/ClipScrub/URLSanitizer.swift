@@ -28,7 +28,6 @@ struct URLSanitizer {
     static let domainScopedParams: [String: Set<String>] = {
         var domains: [String: Set<String>] = [
         "twitter.com": ["s", "t", "ref_src", "ref_url"],
-        "x.com": ["s", "t", "a", "ref_src", "ref_url"],
         "google.com": ["gs_lcp", "gs_mss", "ei", "sei", "ved", "uact", "oq",
                        "sclient", "sourceid", "sxsrf", "source", "biw", "bih"],
         "tiktok.com": ["_t", "_r", "is_from_webapp", "sender_device", "is_copy_url"],
@@ -53,9 +52,17 @@ struct URLSanitizer {
     /// Returns the cleaned URL string, or nil if no changes were needed.
     static func sanitize(_ urlString: String) -> String? {
         guard var components = URLComponents(string: urlString) else { return nil }
-        guard let queryItems = components.queryItems, !queryItems.isEmpty else { return nil }
+        guard components.percentEncodedQuery != nil else { return nil }
+        var host = components.host?.lowercased() ?? ""
+        if host.hasSuffix(".") { host.removeLast() }
 
-        let host = components.host?.lowercased() ?? ""
+        // X rotates sharing keys. Drop the whole query on every X route.
+        if host == "x.com" || host.hasSuffix(".x.com") {
+            components.percentEncodedQuery = nil
+            return components.string
+        }
+
+        guard let queryItems = components.queryItems, !queryItems.isEmpty else { return nil }
 
         // Build set of params to remove for this URL
         var paramsToRemove = globalParams
@@ -82,7 +89,8 @@ struct URLSanitizer {
     /// Check if a string looks like a URL we should try to sanitize
     static func isURL(_ string: String) -> Bool {
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.hasPrefix("http://") || trimmed.hasPrefix("https://") {
+        let prefix = trimmed.prefix(8).lowercased()
+        if prefix.hasPrefix("http://") || prefix == "https://" {
             return true
         }
         let shortDomains = ["t.co/", "bit.ly/", "goo.gl/", "youtu.be/", "redd.it/", "vm.tiktok.com/"]
